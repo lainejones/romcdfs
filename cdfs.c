@@ -43,6 +43,12 @@ struct DosLibrary *DOSBase;
 #define CDFS_TIMER "timer.device"
 #endif
 
+/* Memory for the sector buffer: MEMF_24BITDMA too, say, when the board's DMA
+   reaches only 16 MB. */
+#ifndef CDFS_BUFMEM
+#define CDFS_BUFMEM MEMF_PUBLIC
+#endif
+
 #define CDFS_SECTOR 2048
 
 /* A file or directory: its extent, and its parent directory's. The record
@@ -680,7 +686,7 @@ static void cdfs_main(void)
     c->io.io_Message.mn_ReplyPort = c->inp.io_Message.mn_ReplyPort = &c->ioport;
     c->treq.tr_node.io_Message.mn_ReplyPort = &c->tport;
     if (!(DOSBase = (struct DosLibrary *)OpenLibrary((STRPTR)"dos.library", 36)) ||
-        !(c->buf = (UBYTE *)AllocMem(CDFS_SECTOR, MEMF_PUBLIC)) ||
+        !(c->buf = (UBYTE *)AllocMem(CDFS_SECTOR, CDFS_BUFMEM)) ||
         OpenDevice((STRPTR)CDFS_DEVICE, fssm->fssm_Unit, (struct IORequest *)&c->io, 0) ||
         OpenDevice((STRPTR)CDFS_TIMER, UNIT_VBLANK, (struct IORequest *)&c->treq, 0)) {
         cdfs_reply(c, dp, DOSFALSE, ERROR_NO_FREE_STORE);

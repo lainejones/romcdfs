@@ -38,6 +38,7 @@ Every project supplies its own `cdfs_host.h` somewhere on the include path:
 | --- | --- |
 | `CDFS_DEVICE` | required: the name of the device to read from (a string or a `char` array) |
 | `CDFS_TIMER` | optional: `"timer.device"`, if the driver already has that string |
+| `CDFS_BUFMEM` | optional: the memory flags for the one-sector buffer, `MEMF_PUBLIC` unless set. A board whose DMA reaches only 16 MB sets `MEMF_24BITDMA \| MEMF_PUBLIC` |
 
 The file calls exec and dos by their usual names, plus `memset` and `memcpy`.
 A driver with its own call stubs includes them in `cdfs_host.h` too;
@@ -53,6 +54,7 @@ and for GVPSCSI:
 
 ```c
 #define CDFS_DEVICE gv_devname
+#define CDFS_BUFMEM (MEMF_24BITDMA | MEMF_PUBLIC)
 ```
 
 Two functions are for the driver; everything else is `static` too and
