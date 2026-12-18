@@ -9,7 +9,7 @@
  * come back. There is no Rock Ridge, Joliet or audio, and nothing can be
  * written.
  *
- * Copyright (c) 2026 fboldog, Laine Jones
+ * Copyright (c) 2026 Ferenc Boldog, Laine Jones
  * SPDX-License-Identifier: BSD-2-Clause
  *
  * From https://github.com/fboldog/mtec-mastercard (MCDevice/cdfs.c), which is

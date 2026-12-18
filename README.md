@@ -9,7 +9,7 @@ It is shared by:
 - [mtec-mastercard](https://github.com/fboldog/mtec-mastercard) (fboldog), where it comes from
 - [GVPSCSI](https://github.com/lainejones/GVPSCSI) (Laine Jones)
 
-Both still carry their own copy; switching them to this one is the next step.
+GVPSCSI builds with it since 1.0.1. mtec-mastercard still carries its own copy.
 
 ## What it does
 
@@ -100,7 +100,7 @@ A500 with a GVP A530 and a BlueSCSI (68EC030), with the file loaded by
 
 BSD-2-Clause, see [LICENSE](LICENSE).
 
-Written by fboldog for mtec-mastercard, based on
+Written by Ferenc Boldog (fboldog) for mtec-mastercard. It is based on
 [ODFileSystem](https://github.com/reinauer/ODFileSystem) by Stefan Reinauer
-(BSD-2-Clause, see [LICENSE.ODFileSystem](LICENSE.ODFileSystem)). The first
-commit here is fboldog's file, unchanged.
+(BSD-2-Clause, see [LICENSE.ODFileSystem](LICENSE.ODFileSystem)), which is
+where the ISO 9660 code comes from.
