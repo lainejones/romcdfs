@@ -1,5 +1,5 @@
 /* cdfs.c - a small read-only ISO 9660 file system for AmigaOS boot ROMs.
- * Included into a driver's source; see README.md.
+ * Version 1.0. Included into a driver's source; see README.md.
  *
  * A boot ROM has no room for a full CD file system, so a bootable CD with no
  * CD01 file system registered gets this one: plain ISO 9660 names (";1" and
@@ -38,6 +38,11 @@ struct DosLibrary *DOSBase;
 #ifndef CDFS_DEVICE
 #error cdfs_host.h must define CDFS_DEVICE, the name of the device to read from
 #endif
+
+/* The version of this file: see CHANGELOG.md. It is raised when the file
+   behaves differently or asks something else of cdfs_host.h. */
+#define CDFS_VERSION  1
+#define CDFS_REVISION 0
 
 #ifndef CDFS_TIMER
 #define CDFS_TIMER "timer.device"

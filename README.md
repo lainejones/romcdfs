@@ -68,6 +68,14 @@ starts with `cdfs_`:
 The device has to support `CMD_READ`, `TD_CHANGESTATE` and `TD_CHANGENUM`,
 with 2048-byte sectors, and must not be expunged while the handler runs.
 
+## Versions
+
+`cdfs.c` has a version number (`CDFS_VERSION`, `CDFS_REVISION`), and every
+version is a git tag (`v1.0`). It goes up when the file behaves differently
+or asks something else of `cdfs_host.h`; changes to this README or the tests
+alone do not count. [CHANGELOG.md](CHANGELOG.md) says what each one brought.
+Point the submodule at a tag, and name the version in your own change log.
+
 ## Tests
 
 `test/mkiso.py` writes a small test disc and `test/cdfstest.c` checks the file
