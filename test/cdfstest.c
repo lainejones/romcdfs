@@ -6,6 +6,10 @@
  *   cdfstest SWAP a b c       also changes discs, in WinUAE: the host's paths
  *                             of three images with the volumes CDFSTEST, DISCB
  *                             and DISCC, and uae-configuration as T8/uae-configuration
+ *   cdfstest SWAP a b c cmd   the same on a real machine: cmd is the command
+ *                             that changes the disc, with %s where a, b or c
+ *                             goes ("BlueSCSIToolbox DEVICE=x UNIT=3 SETCD=%s"
+ *                             with the three CD numbers)
  *
  * m68k-amigaos-gcc -m68000 -Os -noixemul -Wall -Wno-pointer-sign -s -o cdfstest cdfstest.c
  */
@@ -33,12 +37,14 @@ static LONG same(const char *a, const char *b)
     return r;
 }
 
+static const char *swapcmd = "T8/uae-configuration cdimage0 \"%s,image\"";
+
 static void swap(const char *iso)
 {
     char cmd[300];
-    sprintf(cmd, "T8/uae-configuration cdimage0 \"%s,image\"", iso);
+    sprintf(cmd, swapcmd, iso);
     SystemTagList((STRPTR)cmd, NULL);
-    Delay(50 * 8);
+    Delay(50 * 12);
     printf("      disc: %s\n", iso);
 }
 
@@ -88,7 +94,8 @@ int main(int argc, char **argv)
     ok("MODE_READWRITE of no file fails", !(f = Open("CD0:NOFILE", MODE_READWRITE)));
     ok("MODE_NEWFILE fails", !(f = Open("CD0:NEW", MODE_NEWFILE)) && IoErr() == ERROR_DISK_WRITE_PROTECTED);
 
-    if (argc == 5 && !strcmp(argv[1], "SWAP")) {
+    if (argc >= 5 && !strcmp(argv[1], "SWAP")) {
+        if (argc > 5) swapcmd = argv[5];
         f = Open("CD0:DATA.TXT", MODE_OLDFILE);
         n = f ? Read(f, buf, 8) : 0;
         ok("a file on the first disc", n == 8);

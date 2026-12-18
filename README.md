@@ -80,12 +80,15 @@ Point the submodule at a tag, and name the version in your own change log.
 
 `test/mkiso.py` writes a small test disc and `test/cdfstest.c` checks the file
 system on it. With `SWAP` and three discs (volumes `CDFSTEST`, `DISCB`,
-`DISCC`) it also changes discs, in WinUAE.
+`DISCC`) it also changes discs: in WinUAE by itself, on a real machine with
+a command you give it (see the top of `cdfstest.c`).
 
 Passed on 15 December 2026 in WinUAE (68030, Kickstart 3.2), in GVPSCSI's ROM:
 all checks with disc changes, files copied from a 280 MB CD, and booting from
 a CD. mtec-mastercard's ROM driver compiles with it, but has not been run.
-Not tested yet: any real hardware.
+On 18 December 2026 the same checks, with disc changes, passed on a real
+A500 with a GVP A530 and a BlueSCSI (68EC030), with the file loaded by
+`Mount`. Not tested yet: a plain 68000, a real CD-ROM drive.
 
 ## Known limits
 
