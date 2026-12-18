@@ -88,7 +88,7 @@ all checks with disc changes, files copied from a 280 MB CD, and booting from
 a CD. mtec-mastercard's ROM driver compiles with it, but has not been run.
 On 18 December 2026 the same checks, with disc changes, passed on a real
 A500 with a GVP A530 and a BlueSCSI (68EC030), with the file loaded by
-`Mount`. Not tested yet: a plain 68000, a real CD-ROM drive.
+`Mount`. Not tested yet: a plain 68000.
 
 ## Known limits
 
