@@ -1,5 +1,11 @@
 # Changes
 
+## 1.1 (18.12.2026)
+
+- `cdfs.c` includes `devices/trackdisk.h` itself (for `TD_CHANGESTATE` and
+  `TD_CHANGENUM`). 1.0 only compiled where the driver around it had included
+  that header already. No change in what it does.
+
 ## 1.0 (17.12.2026)
 
 The first version. Against `MCDevice/cdfs.c` of mtec-mastercard at 32df502
